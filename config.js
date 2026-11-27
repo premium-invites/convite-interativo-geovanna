@@ -39,7 +39,7 @@ window.CONFIG = {
   // 3. ATIVAR OU DESATIVAR FUNÇÕES
   // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
   funcionalidades: {
-    carta: false,
+    carta: true,
     video: true,       // requer assets/video.mp4
     musica: true,      // requer assets/musica.mp3
     confirmar: true,
