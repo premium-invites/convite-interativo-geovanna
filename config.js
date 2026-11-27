@@ -16,20 +16,20 @@
    =========================================================================== */
 window.CONFIG = {
   // 1. IDENTIDADE DO EVENTO
-  nome: "Nome da Cliente",
+  nome: "Geovanna Correia",
   idade: "XV",
   dataEvento: "2027-07-03T19:30:00-03:00", // ISO com fuso do local do evento
-  local: "Nome do espaço",
+  local: "Espaço Lumier",
 
   // 2. CONTATOS E LINKS (substituir os exemplos, não reutilizar dados de clientes)
   whatsapp: {
-    numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
-    mensagem: "Olá! Gostaria de confirmar minha presença."
+    numero: "+556195946503", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
+    mensagem: "Olá! Gostaria de confirmar minha presença no aniversário da Geovanna."
   },
-  mapa: "", // URL completa do Google Maps
+  mapa: "https://www.google.com/maps/place/Espaco+Lumier/@-15.8020342,-48.0428835,21z/data=!4m12!1m5!3m4!2zMTXCsDQ4JzA3LjMiUyA0OMKwMDInMzQuMCJX!8m2!3d-15.8020239!4d-48.042778!3m5!1s0x935a32f61fec68cd:0xdb473c431db6d1cb!8m2!3d-15.8020342!4d-48.042887!16s%2Fg%2F11b6j772rg?hl=pt-BR&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D", // URL completa do Google Maps
   contatoStudio: {
-    numero: "", // WhatsApp do estúdio para o pop-up Info
-    mensagem: "Olá! Quero conhecer os convites da Premium Invites."
+    numero: "+5588988692212", // WhatsApp do estúdio para o pop-up Info
+    mensagem: "Olá! Vim pelo convite da Geovanna e quero conhecer os convites da Premium Invites."
   },
   album: {
     ativo: false, // true APENAS quando o álbum tiver sido contratado
@@ -39,12 +39,12 @@ window.CONFIG = {
   // 3. ATIVAR OU DESATIVAR FUNÇÕES
   // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
   funcionalidades: {
-    carta: true,
-    video: false,       // requer assets/video.mp4
-    musica: false,      // requer assets/musica.mp3
+    carta: false,
+    video: true,       // requer assets/video.mp4
+    musica: true,      // requer assets/musica.mp3
     confirmar: true,
     localizacao: true,
-    manual: true,
+    manual: false,
     dresscode: true,
     presentes: true,
     contagem: false,
@@ -61,7 +61,7 @@ window.CONFIG = {
     info: "assets/info.webp",
     musica: "assets/musica.mp3",
     video: "assets/video.mp4",
-    previewWhatsApp: "assets/preview-whatsapp.jpeg" // arquivo para compartilhar como imagem
+    previewWhatsApp: "assets/preview-whatsapp.jpg" // arquivo para compartilhar como imagem
   },
 
   // 4B. PREVIA DO WHATSAPP: o GitHub Actions preenche o HTML automaticamente.
@@ -121,21 +121,91 @@ window.CONFIG = {
   // O editor ?editor=1 permite ARRASTAR e REDIMENSIONAR, depois COPIAR O CÓDIGO.
   // Nenhuma destas posições precisa ser alterada para os botões Glass automáticos.
   hotspots: {
-    confirm: {left:8,top:62,width:24,height:13.5},
-    map: {left:38,top:62,width:24,height:13.5},
-    gift: {left:68,top:62,width:24,height:13.5},
-    dress: {left:23,top:77,width:24,height:13.5},
-    manual: {left:53,top:77,width:24,height:13.5},
-    album: {left:38,top:80,width:24,height:13.5},
-    info: {left:44,top:91,width:12,height:6.75},
-    pix: {left:23,top:80,width:54,height:7},
-    voltarManual: {left:22,top:88,width:56,height:7},
-    voltarDress: {left:22,top:88,width:56,height:7},
-    voltarPresentes: {left:22,top:88,width:56,height:7},
-    contatoInfo: {left:17,top:78,width:66,height:10},
-    fecharInfo: {left:84,top:3,width:12,height:9},
-    contador: {left:20,top:46,width:60,height:9}
+  "confirm": {
+    "left": 21.89,
+    "top": 57.61,
+    "width": 15.43,
+    "height": 8.57
   },
+  "map": {
+    "left": 42.57,
+    "top": 57.18,
+    "width": 15.63,
+    "height": 9
+  },
+  "gift": {
+    "left": 61.34,
+    "top": 57.28,
+    "width": 16.39,
+    "height": 8.9
+  },
+  "dress": {
+    "left": 29.09,
+    "top": 68.65,
+    "width": 17.91,
+    "height": 9.75
+  },
+  "manual": {
+    "left": 54.9,
+    "top": 88.78,
+    "width": 17.72,
+    "height": 8.9
+  },
+  "info": {
+    "left": 52.18,
+    "top": 69.38,
+    "width": 15.81,
+    "height": 9.21
+  },
+  "album": {
+    "left": 38,
+    "top": 80,
+    "width": 24,
+    "height": 13.5
+  },
+  "pix": {
+    "left": 23,
+    "top": 80,
+    "width": 54,
+    "height": 7
+  },
+  "voltarManual": {
+    "left": 22,
+    "top": 88,
+    "width": 56,
+    "height": 7
+  },
+  "voltarDress": {
+    "left": 28.09,
+    "top": 76.76,
+    "width": 43.06,
+    "height": 6.68
+  },
+  "voltarPresentes": {
+    "left": 34.37,
+    "top": 85,
+    "width": 28.4,
+    "height": 4.64
+  },
+  "contatoInfo": {
+    "left": 37.61,
+    "top": 68.63,
+    "width": 56.28,
+    "height": 8.54
+  },
+  "fecharInfo": {
+    "left": 84,
+    "top": 3,
+    "width": 12,
+    "height": 9
+  },
+  "contador": {
+    "left": 20,
+    "top": 46,
+    "width": 60,
+    "height": 9
+  }
+},
 
   // 10. COMO APARECEM BOTÕES DENTRO DAS ARTES (Voltar/Pix/Contato)
   // Se a arte já tiver "Voltar" desenhado, deixe falso.
@@ -152,20 +222,20 @@ window.CONFIG = {
   // "utilitario" = botão simples visível (bom para "Voltar" e "Copiar Pix").
   // Você pode alterar cada valor AQUI ou pelo editor ?editor=1.
   aparenciaBotoes: {
-    confirm: "invisivel",
-    map: "invisivel",
-    gift: "invisivel",
-    dress: "invisivel",
-    manual: "invisivel",
-    album: "invisivel",
-    info: "invisivel",      // Sempre clicável
-    pix: "invisivel",
-    voltarManual: "invisivel",
-    voltarDress: "invisivel",
-    voltarPresentes: "invisivel",
-    contatoInfo: "invisivel",
-    fecharInfo: "invisivel"
-  },
+  "confirm": "invisivel",
+  "map": "invisivel",
+  "gift": "invisivel",
+  "dress": "invisivel",
+  "manual": "invisivel",
+  "album": "invisivel",
+  "info": "invisivel",
+  "pix": "invisivel",
+  "voltarManual": "invisivel",
+  "voltarDress": "invisivel",
+  "voltarPresentes": "invisivel",
+  "contatoInfo": "invisivel",
+  "fecharInfo": "glass"
+},
 
   // 12. TEXTOS
   textos: {
