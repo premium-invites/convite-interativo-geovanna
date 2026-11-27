@@ -1,0 +1,25 @@
+{
+  "produto": "Premium Invites Studio",
+  "versao": "1.2.0",
+  "modelos": [
+    "Convite Interativo",
+    "Album Digital V6"
+  ],
+  "preview_whatsapp": "Open Graph estático gerado pelo GitHub Actions a partir do config.js",
+  "publicacao_pages": "GitHub Actions (precisa selecionar em Settings > Pages)",
+  "index_html_editavel_por_cliente": false,
+  "config_js_editavel_por_cliente": true,
+  "editor_botoes_invisiveis": "Mantido da versão 1.1",
+  "status_album": "Configuração de teste: fotos decoradas públicas e upload anônimo",
+  "arquivos_criados": [
+    ".github/workflows/publicar-pages.yml",
+    "scripts/gerar-preview.mjs",
+    "documentacao/PREVIEW-WHATSAPP-v1.2.md"
+  ],
+  "arquivos_modificados": [
+    "config.js",
+    "README.md",
+    "VERSAO.json",
+    "documentacao/GUIA-PASSO-A-PASSO.md"
+  ]
+}

@@ -1,0 +1,16 @@
+# ATUALIZAÇÃO DO MASTER v1.1 PARA v1.2
+
+**Principal novidade:** preview do WhatsApp gerado automaticamente no GitHub Pages.
+
+## O que mudou?
+
+- `index.html` — **idêntico ao da v1.1**; editor dos botões mantido.
+- `config.js` — ganhou o bloco opcional `preview`, sem apagar os campos e hotspots anteriores.
+- `.github/workflows/publicar-pages.yml` — NOVO, publica via GitHub Actions.
+- `scripts/gerar-preview.mjs` — NOVO, gera `og:image` e demais metatags.
+- `README.md`, `VERSAO.json`, `documentacao/PREVIEW-WHATSAPP-v1.2.md` — atualizados.
+- `album/` e SQL — preservados do Master v1.1, sem alterações.
+
+**Não basta enviar apenas o novo config.js.** Para o WhatsApp funcionar automaticamente, a pasta `.github` e o script `scripts` devem estar no GitHub, e a fonte do Pages precisa estar em **GitHub Actions**.
+
+Você não precisa colocar o nome do repositório em nenhum arquivo, nem trocar o HTML a cada convite.

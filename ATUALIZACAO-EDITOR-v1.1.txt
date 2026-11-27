@@ -1,0 +1,28 @@
+PREMIUM INVITES | MASTER DE CONVITES v1.1 — editor de botões
+
+ARQUIVOS A SUBSTITUIR NA RAIZ DO MASTER:
+  index.html  -> SIM (motor/editor corrigidos)
+  config.js   -> SIM (padrão invisível + opções individuais)
+  VERSAO.json -> OPCIONAL (controle de versão, sem efeito no site)
+
+NÃO substitua album/index.html nem album/config.js; o álbum não mudou.
+
+COMO FUNCIONA
+- Padrão: áreas clicáveis INVISÍVEIS; os botões presentes na arte continuam aparecendo normalmente.
+- O botão de informações (i) sempre tem sua área clicável, mesmo com aparência invisível.
+- No navegador, abra https://.../SEU-REPOSITORIO/?editor=1.
+- Selecione a tela e um botão (ou clique/arraste a área marcada na imagem).
+- Em Aparência escolha "Somente área de clique", "Liquid Glass" ou "Botão simples".
+- Você pode deixar todas as áreas da tela invisíveis de uma vez.
+- Em celulares, toque em "Minimizar editor" para liberar a área de posicionamento.
+- Marque "Visualizar sem marcações" para conferir se não há botões duplicados.
+- Clique "Copiar posições + aparências".
+- Em config.js, substitua apenas os blocos hotspots e aparenciaBotoes pelo texto copiado.
+- Mantenha principal.layout: "manual", pois "automatico" recalcula as posições.
+- Salve/publicar no GitHub; SEM ?editor=1 não aparecem as marcações de edição.
+
+ATENÇÃO
+- "Invisível" significa SEM desenhar o botão. A área de clique permanece ativa.
+- Para retirar uma funcionalidade inteira, ajuste funcionalidades ou album.ativo no config.js.
+- Arquivos index.html e config.js foram baseados exclusivamente nos arquivos enviados nesta conversa.
+- Esta atualização não exige alterações no Supabase nem no álbum.
