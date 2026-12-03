@@ -9,16 +9,16 @@ DECLARE
   v_nome text := 'Geovanna Correia';
   v_ativo boolean := false; -- ALTERAR PARA true QUANDO ESTIVER PRONTO
   v_destino text := NULL; -- EX.: 'geovanna@exemplo.com' (substituir pelo e-mail REAL)
-  v_csv boolean := true; -- anexa toda a lista atualizada em CSV
+  v_excel boolean := true; -- anexa toda a lista atualizada em CSV
 BEGIN
   IF v_ativo AND (v_destino IS NULL OR v_destino !~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$') THEN
     RAISE EXCEPTION 'Preencha o e-mail real de Geovanna antes de ativar.';
   END IF;
-  INSERT INTO public.rsvp_email_config(evento_id,ativo,destinatario,nome_evento,anexar_lista_csv,atualizado_em)
-  VALUES(v_evento,v_ativo,lower(btrim(v_destino)),v_nome,v_csv,now())
+  INSERT INTO public.rsvp_email_config(evento_id,ativo,destinatario,nome_evento,anexar_lista_excel,atualizado_em)
+  VALUES(v_evento,v_ativo,lower(btrim(v_destino)),v_nome,v_excel,now())
   ON CONFLICT(evento_id) DO UPDATE SET
     ativo=excluded.ativo, destinatario=excluded.destinatario,
-    nome_evento=excluded.nome_evento, anexar_lista_csv=excluded.anexar_lista_csv,
+    nome_evento=excluded.nome_evento, anexar_lista_excel=excluded.anexar_lista_excel,
     atualizado_em=now();
 END
 $mail$;
