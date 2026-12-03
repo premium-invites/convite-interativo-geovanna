@@ -66,7 +66,7 @@ window.CONFIG = {
     dresscode: true,
     presentes: true,
     contagem: false,
-    pix: false
+    pix: true
   },
 
   // 4. ARQUIVOS DAS ARTES (troque-os preservando os nomes para facilitar)
@@ -121,7 +121,7 @@ window.CONFIG = {
 
   // 7. PIX (botão em tela de presentes ou na página principal)
   pix: {
-    chave: "", // somente se funcionalidade pix estiver ativa
+    chave: "61996603075", // somente se funcionalidade pix estiver ativa
     tela: "presentes", // "presentes" ou "principal"
     texto: "Copiar chave Pix"
   },
@@ -130,7 +130,7 @@ window.CONFIG = {
   midia: {
     volume: 0.5,
     videoMudo: true,
-    mostrarPularVideo: true
+    mostrarPularVideo: false
   },
 
   // 9. ÁREAS CLICÁVEIS - PORCENTAGEM DE 0 a 100 DA ARTE 9:16
