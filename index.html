@@ -21,6 +21,7 @@
   <meta name="twitter:title" content="XV anos de Geovanna Correia">
   <meta name="twitter:description" content="Você é nosso convidado para celebrar! 30/01/2027 às 20h.">
   <meta name="twitter:image" content="https://premium-invites.github.io/convite-interativo-geovanna/assets/preview-whatsapp.jpg">
+  <link rel="stylesheet" href="rsvp.css?v=geovanna-rsvp15-20261203">
   <style>
     *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
     :root{--fundo:#0d1b35;--destaque:#d4adce;--texto:#fff;--vidro:rgba(255,255,255,.17);--borda:rgba(255,255,255,.55)}
@@ -102,7 +103,8 @@
     <small class="editor-output-note">Cole os dois blocos gerados dentro de <b>window.CONFIG</b>, substituindo <b>hotspots</b> e <b>aparenciaBotoes</b>.</small>
     <textarea id="editOutput" rows="5" readonly placeholder="O código para o config.js aparecerá aqui..."></textarea>
   </section>
-  <script src="config.js"></script>
+  <script src="config.js?v=geovanna-rsvp15-20261203"></script>
+  <script src="rsvp.js?v=geovanna-rsvp15-20261203"></script>
   <script>
   (()=>{'use strict';
     const C=window.CONFIG;
@@ -137,7 +139,7 @@
     let current='carta',audioEnabled=false,videoPlaying=false,drag=null;
     const icons={confirm:'✓',map:'⌖',manual:'☰',dress:'✧',gift:'♢',album:'▤',info:'i',pix:'⧉'};
     const labels={confirm:T.confirmar||'Confirmar presença',map:T.localizacao||'Localização',manual:T.manual||'Manual',dress:T.dresscode||'Dress code',gift:T.presentes||'Presentes',album:T.album||'Álbum',info:'Info',pix:C.pix?.texto||'Copiar Pix'};
-    const actions={confirm:()=>openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix(),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
+    const actions={confirm:()=>C.confirmacao?.usarListaSupabase?window.PremiumRSVP.open():openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix(),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
     document.title=`Convite ${C.nome||'Especial'} | Premium Invites`;
     const root=document.documentElement.style;
     for(const [name,val] of Object.entries({fundo:C.tema?.corFundo,destaque:C.tema?.corDestaque,texto:C.tema?.corTexto,vidro:C.tema?.vidro,borda:C.tema?.bordaVidro}))if(val)root.setProperty('--'+name,val);

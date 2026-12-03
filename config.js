@@ -36,7 +36,25 @@ window.CONFIG = {
     link: "album/" // caminho relativo: funciona em qualquer repositório GitHub Pages
   },
 
-  // 3. ATIVAR OU DESATIVAR FUNÇÕES
+  // 3. CONFIRMAÇÃO DE PRESENÇA — FORMULÁRIO SUPABASE (RSVP V1.5)
+  // Para voltar ao WhatsApp: usarListaSupabase: false
+  // E-mail da aniversariante: configurar apenas no Supabase; não publicar no config.js.
+  confirmacao: {
+    usarListaSupabase: true,
+    eventoId: "geovanna-correia-03-07-2027",
+    supabaseUrl: "https://fzmwqtfcjxqmblraoxoc.supabase.co",
+    supabasePublishableKey: "sb_publishable_jahCYyiTSKOCXw9vhEwfkA_oizjGWw5",
+    funcao: "rsvp",
+    painel: "painel-confirmacoes.html",
+    reconhecerNavegador: true,
+    bloquearNovoCadastro: true,
+    permitirAlterarResposta: true,
+    permitirEditarNome: false,
+    permitirAcompanhantes: true,
+    maxAcompanhantes: 20
+  },
+
+  // 4. ATIVAR OU DESATIVAR FUNÇÕES
   // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
   funcionalidades: {
     carta: true,
