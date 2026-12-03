@@ -5,7 +5,7 @@
 - Botão **Confirmar presença** do convite abre o formulário RSVP (em vez de WhatsApp).
 - Até 20 acompanhantes por convidado (21 pessoas contando o titular).
 - Cadastro isolado no Supabase: `geovanna-correia-03-07-2027`.
-- Painel privado por link exclusivo para listar e baixar Excel/CSV.
+- Painel privado por link exclusivo para listar e baixar Excel/Excel.
 - Edge Function compartilhada `rsvp`, com notificações opcionais prontas.
 - Por segurança, envio de e-mails permanece **desativado** até configurar destinatária e provedor.
 
@@ -18,7 +18,7 @@
    - `RSVP_EMAIL_FROM`: remetente de domínio verificado, por exemplo `Convites <avisos@seudominio.com>`.
 4. Abra no GitHub o arquivo `supabase/sql/03-notificacoes-email-geovanna.sql` e **copie o conteúdo**, sem alterar o arquivo público.
 5. Abra **Supabase → SQL Editor → New query**, cole ali o SQL e altere **somente no editor privado do Supabase** `v_destino := NULL` para `v_destino := 'email-real@dominio.com'` e `v_ativo := false` para `v_ativo := true`.
-6. Deixe `v_csv := true` para anexar a lista CSV atualizada. Para enviar só o resumo da alteração, use `false`.
+6. Deixe `v_excel := true` para anexar a lista Excel formatada (.xlsx). Para enviar só o resumo da alteração, use `false`.
 7. Clique em **Run** no Supabase. Nunca grave o e-mail pessoal da cliente no repositório público ou no `config.js`.
 8. Faça uma confirmação de teste no convite e verifique o recebimento no endereço autorizado. O e-mail é enviado após novas confirmações e alterações, não retroativamente.
 
@@ -34,7 +34,7 @@
 
 ## Painel
 
-O link completo privado é entregue diretamente à responsável e contém uma chave no final; **não publicar a chave dentro do GitHub ou no convite**. O painel permite atualizar e baixar Excel/CSV.
+O link completo privado é entregue diretamente à responsável e contém uma chave no final; **não publicar a chave dentro do GitHub ou no convite**. O painel permite atualizar e baixar Excel/Excel.
 
 ## Atenção
 
