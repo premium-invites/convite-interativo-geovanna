@@ -138,7 +138,9 @@ window.CONFIG = {
   // funcionalidades ativas. Com layout manual, vale o que está abaixo.
   // O editor ?editor=1 permite ARRASTAR e REDIMENSIONAR, depois COPIAR O CÓDIGO.
   // Nenhuma destas posições precisa ser alterada para os botões Glass automáticos.
-  hotspots: {
+  // Copie estes dois blocos e substitua os correspondentes no config.js.
+// IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.
+hotspots: {
   "confirm": {
     "left": 21.89,
     "top": 57.61,
@@ -182,10 +184,10 @@ window.CONFIG = {
     "height": 13.5
   },
   "pix": {
-    "left": 23,
-    "top": 80,
-    "width": 54,
-    "height": 7
+    "left": 29.66,
+    "top": 84.5,
+    "width": 39.54,
+    "height": 4
   },
   "voltarManual": {
     "left": 22,
@@ -200,9 +202,9 @@ window.CONFIG = {
     "height": 6.68
   },
   "voltarPresentes": {
-    "left": 34.37,
-    "top": 85,
-    "width": 28.4,
+    "left": 32.66,
+    "top": 89.82,
+    "width": 32.78,
     "height": 4.64
   },
   "contatoInfo": {
@@ -238,8 +240,8 @@ window.CONFIG = {
   // "invisivel" = área clicável transparente sobre o botão pintado na arte.
   // "glass" = o navegador desenha o botão com efeito Liquid Glass.
   // "utilitario" = botão simples visível (bom para "Voltar" e "Copiar Pix").
-  // Você pode alterar cada valor AQUI ou pelo editor ?editor=1.
-  aparenciaBotoes: {
+  // Você pode alterar cada valor AQUI ou pelo editor ?editor=1.  
+aparenciaBotoes: {
   "confirm": "invisivel",
   "map": "invisivel",
   "gift": "invisivel",
@@ -254,6 +256,7 @@ window.CONFIG = {
   "contatoInfo": "invisivel",
   "fecharInfo": "glass"
 },
+
 
   // 12. TEXTOS
   textos: {
