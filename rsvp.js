@@ -1,4 +1,4 @@
-/* Premium Invites Studio v1.4 — RSVP de convidados (sem credenciais secretas).
+/* Premium Invites Studio v1.7 — RSVP de convidados (sem credenciais secretas).
    O botão "Confirmar" chama PremiumRSVP.open() SOMENTE se usarListaSupabase=true.
    O banco/Edge Function é a autoridade; localStorage serve para reconhecer o navegador.
 */
@@ -8,6 +8,10 @@
   const get = (selector, parent = document) => parent.querySelector(selector);
   const state = { token: '', registro: null, busy: false, editando: false, mounted: false };
   let overlay;
+  let politica = null;
+  const vinculos = ['Esposo','Esposa','Companheiro','Companheira','Filho','Filha','Pai','Mãe','Irmão','Irmã','Tio','Tia','Sobrinho','Sobrinha','Avô','Avó','Primo','Prima','Amigo','Amiga','Outro'];
+  const regras = () => politica || config();
+  const limite = () => regras().permitirAcompanhantes ? Math.max(0,Math.min(20,Math.floor(Number(regras().maxAcompanhantes)||0))) : 0;
 
   function settingsOk() {
     const c = config();
@@ -62,8 +66,9 @@
             </fieldset>
             <div id="rsvpPeopleWrap" hidden>
               <label for="rsvpPeople">Quantos acompanhantes você levará?</label>
-              <p class="rsvp-note">Selecione de 0 a 20 acompanhantes, além de você.</p>
+              <p id="rsvpLimitNote" class="rsvp-note"></p>
               <select id="rsvpPeople"></select>
+              <div id="rsvpCompanions"></div>
             </div>
             <button class="rsvp-primary" id="rsvpSave" type="submit">Salvar minha resposta</button>
           </form>
@@ -72,6 +77,7 @@
             <p id="rsvpGuestName" class="rsvp-person"></p>
             <p id="rsvpChoice"></p>
             <p id="rsvpCount" class="rsvp-muted"></p>
+            <div id="rsvpCompanionSummary" class="rsvp-muted"></div>
             <button type="button" class="rsvp-primary" id="rsvpEdit">Alterar minha resposta</button>
           </div>
           <button type="button" class="rsvp-secondary" id="rsvpRetry" hidden>Tentar novamente</button>
@@ -93,6 +99,7 @@
     get('#rsvpRetry', overlay).addEventListener('click', refresh);
     overlay.addEventListener('change', e => {
       if (e.target.name === 'attending') updatePeopleVisibility();
+      if (e.target.id === 'rsvpPeople') renderCompanions();
     });
     state.mounted = true;
   }
@@ -133,11 +140,27 @@
     } finally { clearTimeout(timeout); }
   }
 
+  function readCompanions() {
+    return Array.from(get('#rsvpCompanions',overlay).children).map(box=>({nome:get('input',box).value.trim().replace(/\s+/g,' '),parentesco:get('select',box).value}));
+  }
+  function renderCompanions(previous=readCompanions()) {
+    const wrap=get('#rsvpCompanions',overlay);
+    wrap.replaceChildren();
+    const count=Number(get('#rsvpPeople',overlay).value||0);
+    for(let i=0;i<count;i++){
+      const box=document.createElement('fieldset');box.className='rsvp-companion';
+      const legend=document.createElement('legend');legend.textContent='Acompanhante '+(i+1);
+      const nl=document.createElement('label');nl.htmlFor='rsvpCompName'+i;nl.textContent='Nome completo';
+      const input=document.createElement('input');input.id=nl.htmlFor;input.type='text';input.maxLength=90;input.required=regras().exigirNomeAcompanhantes!==false;input.value=previous[i]?.nome||'';input.placeholder='Nome do acompanhante';
+      const rl=document.createElement('label');rl.htmlFor='rsvpCompRel'+i;rl.textContent='Parentesco ou vínculo';
+      const select=document.createElement('select');select.id=rl.htmlFor;select.required=regras().exigirParentescoAcompanhantes!==false;
+      for(const v of ['',...vinculos]){const opt=document.createElement('option');opt.value=v;opt.textContent=v||'Selecione o parentesco';select.append(opt);}
+      select.value=previous[i]?.parentesco||'';box.append(legend,nl,input,rl,select);wrap.append(box);
+    }
+  }
   function updatePeopleVisibility() {
     const yes = get('input[name="attending"]:checked', overlay)?.value === 'yes';
-    const c = config();
-    get('#rsvpPeopleWrap', overlay).hidden = !yes || !c.permitirAcompanhantes ||
-      Number(c.maxAcompanhantes || 0) <= 0;
+    get('#rsvpPeopleWrap', overlay).hidden = !yes || limite() <= 0;
   }
   function renderForm(existing) {
     showMessage('');
@@ -157,14 +180,16 @@
     get(`input[name="attending"][value="${attending ? 'yes' : 'no'}"]`, overlay).checked = true;
     const select = get('#rsvpPeople', overlay);
     select.replaceChildren();
-    const limit = config().permitirAcompanhantes ? Math.max(0, Math.min(20, Number(config().maxAcompanhantes) || 0)) : 0;
+    const limit=limite();
+    get('#rsvpLimitNote',overlay).textContent='Você pode levar até '+limit+' acompanhante(s), além de você.';
     for (let n = 0; n <= limit; n++) {
       const option = document.createElement('option');
       option.value = String(n);
       option.textContent = n === 0 ? 'Nenhum acompanhante' : `${n} ${n === 1 ? 'acompanhante' : 'acompanhantes'}`;
       select.append(option);
     }
-    select.value = String(isEdit && attending ? Math.max(0, state.registro.pessoas - 1) : 0);
+    select.value=String(isEdit&&attending?Math.min(limit,Math.max(0,state.registro.pessoas-1)):0);
+    renderCompanions(isEdit?(state.registro.acompanhantes||[]):[]);
     updatePeopleVisibility();
     if (!isEdit) name.focus({ preventScroll: true });
   }
@@ -182,7 +207,9 @@
     const acomp = Math.max(0, Number(rec.pessoas || 1) - 1);
     get('#rsvpCount', overlay).textContent = rec.presente
       ? `${acomp} ${acomp === 1 ? 'acompanhante' : 'acompanhantes'} • Total: ${rec.pessoas} ${rec.pessoas === 1 ? 'pessoa' : 'pessoas'}.` : '';
-    get('#rsvpEdit', overlay).hidden = config().permitirAlterarResposta === false;
+    const summary=get('#rsvpCompanionSummary',overlay);summary.replaceChildren();
+    if(rec.presente) for(let i=0;i<acomp;i++){const item=rec.acompanhantes?.[i];const line=document.createElement('p');line.textContent=(item?.nome||'Nome não informado')+' — '+(item?.parentesco||'Vínculo não informado');summary.append(line);}
+    get('#rsvpEdit', overlay).hidden = config().permitirAlterarResposta === false || politica?.permitirAlterarResposta === false;
   }
   async function refresh() {
     if (state.busy) return;
@@ -192,7 +219,7 @@
     showMessage('');
     busy(true);
     try {
-      state.registro = (await request('consultar')).registro || null;
+      const result=await request('consultar');politica=result.politica||null;state.registro=result.registro||null;
       state.editando = false;
       if (state.registro) renderSummary(); else renderForm(false);
     } catch (err) {
@@ -209,12 +236,14 @@
       showMessage('Informe seu nome completo (2 a 90 caracteres).'); return;
     }
     const presente = get('input[name="attending"]:checked', overlay)?.value === 'yes';
-    const pessoas = presente ? 1 + Number(get('#rsvpPeople', overlay).value || 0) : 0;
+    const acompanhantes=presente&&limite()>0?readCompanions():[];
+    if(acompanhantes.some(a=>(regras().exigirNomeAcompanhantes!==false&&a.nome.length<2)||(a.nome&&(a.nome.length<2||a.nome.length>90))||(regras().exigirParentescoAcompanhantes!==false&&!a.parentesco))){showMessage('Preencha o nome e o parentesco de cada acompanhante.');return;}
+    const pessoas=presente?1+acompanhantes.length:0;
     showMessage('');
     busy(true, existing ? 'Salvando sua alteração...' : 'Registrando sua resposta...');
     try {
       const result = await request(existing ? 'alterar' : 'registrar', {
-        ...(existing ? {} : { nome }), presente, pessoas
+        ...(existing ? {} : { nome }), presente, pessoas, acompanhantes
       });
       state.registro = result.registro;
       state.editando = false;
