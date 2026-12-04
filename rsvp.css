@@ -45,3 +45,8 @@
 #rsvpScrim .rsvp-muted{font-size:12px;color:#dce1ea}
 #rsvpScrim .rsvp-note{font-size:10px;line-height:1.45;color:#d5d8e0;margin:17px 0 0;text-align:center}
 @media(max-height:650px){#rsvpScrim .rsvp-card{padding:18px 15px 12px}#rsvpScrim .rsvp-heading p{display:none}}
+
+#rsvpScrim .rsvp-companion{border:1px solid #ffffff44;border-radius:14px;padding:12px;margin:12px 0;background:#ffffff0d}
+#rsvpScrim .rsvp-companion legend{padding:0 6px;color:var(--destaque,#eed3f0)}
+#rsvpScrim .rsvp-companion select{margin-bottom:0}
+#rsvpScrim #rsvpCompanionSummary p{margin:5px 0;overflow-wrap:anywhere}
