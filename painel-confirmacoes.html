@@ -82,13 +82,13 @@
     <p class="fine">Recomendado: relatório Excel formatado, com resumo e totalizações. O CSV é apenas uma alternativa técnica, sem visual de planilha. Os downloads incluem todos os registros.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Nome</th><th>Resposta</th><th>Acompanhantes</th><th>Total de pessoas</th><th>Registrado em</th><th>Alterado em</th></tr></thead>
+        <thead><tr><th>Nome</th><th>Resposta</th><th>Parentesco / vínculo</th><th>Titular responsável</th><th>Registrado em</th><th>Alterado em</th></tr></thead>
         <tbody id="rows"><tr><td colspan="6">Nenhum registro consultado.</td></tr></tbody>
       </table>
     </div>
   </section>
 </main>
-<script src="config.js"></script>
+<script src="config.js?v=geovanna-rsvp17-20261204"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <script>
 (() => {
@@ -146,11 +146,19 @@
       return false;
     } finally { btn.disabled = false; }
   }
+  function individuais(registro) {
+    const rows=[{...registro,parentesco:'Titular',titular:registro.nome}];
+    if(registro.presente)for(let i=0;i<Math.max(0,Number(registro.pessoas||0)-1);i++){
+      const a=registro.acompanhantes?.[i];
+      rows.push({...registro,nome:a?.nome||'Nome não informado',parentesco:a?.parentesco||'Vínculo não informado',titular:registro.nome});
+    }
+    return rows;
+  }
   function filterRows() {
     const word = $('search').value.trim().toLocaleLowerCase('pt-BR');
     const selected = $('filter').value;
-    const visible = registros.filter(r =>
-      (!word || String(r.nome).toLocaleLowerCase('pt-BR').includes(word)) &&
+    const visible = registros.flatMap(individuais).filter(r =>
+      (!word || [r.nome,r.titular,r.parentesco].some(v=>String(v).toLocaleLowerCase('pt-BR').includes(word))) &&
       (selected === 'all' || (selected === 'yes') === r.presente)
     );
     const table = $('rows');
@@ -161,7 +169,7 @@
     }
     for (const r of visible) {
       const tr = document.createElement('tr');
-      for (const value of [r.nome,r.presente?'Confirmado':'Não irá',r.presente?Math.max(0,Number(r.pessoas||0)-1):0,r.pessoas,fmt(r.criado_em),fmt(r.atualizado_em)]) {
+      for (const value of [r.nome,r.presente?'Confirmado':'Não irá',r.parentesco,r.titular,fmt(r.criado_em),fmt(r.atualizado_em)]) {
         const td=document.createElement('td');
         td.textContent=String(value ?? '');
         tr.append(td);
@@ -174,7 +182,7 @@
     $('totalsAll').textContent = String(registros.length);
   }
   function rowsForExport() {
-    return registros.map(r => [r.nome, r.presente?'Sim':'Não', r.presente?Math.max(0,Number(r.pessoas||0)-1):0, r.pessoas,fmt(r.criado_em),fmt(r.atualizado_em)]);
+    return registros.flatMap(individuais).map(r=>[r.nome,r.presente?'Sim':'Não',r.parentesco,r.titular,fmt(r.criado_em),fmt(r.atualizado_em)]);
   }
   function saveFile(blob,name) {
     const href=URL.createObjectURL(blob),a=document.createElement('a');
@@ -191,7 +199,7 @@
     return '"'+str.replaceAll('"','""')+'"';
   }
   function exportCSV() {
-    const columns=['Nome','Confirmou presença','Acompanhantes','Número total de pessoas','Criado em','Atualizado em'];
+    const columns=['Nome','Confirmou presença','Parentesco / vínculo','Titular responsável','Criado em','Atualizado em'];
     const lines=[columns,...rowsForExport()].map(row=>row.map(csvSafe).join(';'));
     saveFile(new Blob(['\uFEFFsep=;\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),fileName('csv'));
   }
@@ -209,7 +217,7 @@
       const sh=wb.addWorksheet('Presenças',{views:[{state:'frozen',ySplit:9}]});
       sh.columns=[
         {key:'nome',width:36},{key:'resposta',width:23},
-        {key:'acompanhantes',width:20},{key:'total',width:22},
+        {key:'parentesco',width:24},{key:'titular',width:36},
         {key:'criado',width:23},{key:'atualizado',width:23}
       ];
       const navy='15243C', gold='EAD2A0', soft='F0E7D7';
@@ -255,19 +263,20 @@
       }
       sh.getRow(8).height=28;
       header(8,'A','F','CONFIRMAÇÕES  •  '+(registros.length-present.length)+' não comparecerão',navy,11,'FFFFFF');
-      const heads=['NOME COMPLETO','RESPOSTA','ACOMPANHANTES','TOTAL DE PESSOAS','CADASTRADO EM','ATUALIZADO EM'];
+      const heads=['NOME COMPLETO','RESPOSTA','VÍNCULO','TITULAR RESPONSÁVEL','CADASTRADO EM','ATUALIZADO EM'];
       sh.getRow(9).values=heads;sh.getRow(9).height=31;
       sh.getRow(9).eachCell(cell=>{
         cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+navy}};
         cell.font={name:'Aptos',bold:true,size:10,color:{argb:'FFFFFFFF'}};
         cell.alignment={vertical:'middle',wrapText:true};
       });
-      for(const [index,r] of registros.entries()){
+      const listaIndividual=registros.flatMap(individuais);
+      for(const [index,r] of listaIndividual.entries()){
         const yes=r.presente===true;
         const num=yes?Number(r.pessoas||1):0;
         const row=sh.addRow([
           String(r.nome||''), yes?'CONFIRMADO':'NÃO COMPARECERÁ',
-          yes?Math.max(0,num-1):0,num,
+          r.parentesco,r.titular,
           fmt(r.criado_em),fmt(r.atualizado_em)
         ]);
         row.height=25;
@@ -281,10 +290,10 @@
         status.fill={type:'pattern',pattern:'solid',fgColor:{argb:yes?'FFDBF2E7':'FFF0E7D7'}};
         status.font={name:'Aptos',bold:true,size:10,color:{argb:yes?'FF166B48':'FF8C3426'}};
       }
-      sh.autoFilter={from:{row:9,column:1},to:{row:Math.max(10,9+registros.length),column:6}};
-      const footer=11+registros.length;
+      sh.autoFilter={from:{row:9,column:1},to:{row:Math.max(10,9+listaIndividual.length),column:6}};
+      const footer=11+listaIndividual.length;
       sh.mergeCells('A'+footer+':F'+footer);
-      sh.getCell('A'+footer).value='Total de pessoas inclui o convidado principal. Relatório gerado em '+fmt(new Date().toISOString())+'.';
+      sh.getCell('A'+footer).value='Uma linha por pessoa (titular e acompanhantes). Relatório gerado em '+fmt(new Date().toISOString())+'.';
       sh.getCell('A'+footer).font={name:'Aptos',italic:true,size:9,color:{argb:'FF6B7280'}};
       sh.getRow(footer).height=23;
       sh.pageSetup={paperSize:9,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0};
