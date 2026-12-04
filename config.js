@@ -51,7 +51,9 @@ window.CONFIG = {
     permitirAlterarResposta: true,
     permitirEditarNome: false,
     permitirAcompanhantes: true,
-    maxAcompanhantes: 20
+    maxAcompanhantes: 3,
+    exigirNomeAcompanhantes: true,
+    exigirParentescoAcompanhantes: true
   },
 
   // 4. ATIVAR OU DESATIVAR FUNÇÕES
